@@ -1,0 +1,18 @@
+# `pnpm run generate`: TypeScript for NestJS from every .proto (ts-proto, run
+#   as a local plugin).
+# Only types, service interfaces and decorators are generated: Nest's gRPC
+#   transport encodes the messages itself
+# (with @grpc/proto-loader), so no encode/decode code is needed.
+version: v2
+plugins:
+  - local: node_modules\.bin\protoc-gen-ts_proto.cmd
+    out: src/gen
+    opt:
+      - nestJs=true
+      - addGrpcMetadata=true
+      - outputEncodeMethods=false
+      - outputJsonMethods=false
+      - outputPartialMethods=false
+      - useDate=false
+      - esModuleInterop=true
+      - importSuffix=.js

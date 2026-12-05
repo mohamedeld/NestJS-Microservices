@@ -1,0 +1,15 @@
+syntax = "proto3";
+package grovia.common.v1;
+
+message Caller {
+    string user_id = 1;
+    string org_id = 2;
+
+    string org_kind = 3;
+    string role = 4;
+    bool super_admin = 5;
+
+    string job = 6;
+
+    string guest_order_id = 7;
+}

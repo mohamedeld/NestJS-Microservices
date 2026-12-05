@@ -1,0 +1,5 @@
+# The .proto files under proto/ form one Buf module
+#   (buf.build/docs/configuration/v2/buf-yaml).
+version: v2
+modules:
+  - path: proto

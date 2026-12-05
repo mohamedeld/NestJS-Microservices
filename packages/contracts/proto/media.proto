@@ -1,0 +1,35 @@
+syntax = "proto3";
+package grovia.common.v1;
+
+import "common.proto";
+
+service MediaService {
+    rpc Upload (UploadRequest) returns (MediaFile);
+    rpc Read (ReadRequest) returns (FileData);
+}
+
+message UploadRequest {
+    grovia.common.v1.Caller caller = 1;
+    string purpose = 2; // Fixed typo here (was puurpose)
+    bytes data = 3;
+    string filename = 4;
+}
+
+message MediaFile {
+    string id = 1;
+    string key = 2;
+    string url = 3;
+    string purpose = 4;
+    string content_type = 5;
+    int32 size = 6;
+    string created_at = 7;
+}
+
+message ReadRequest {
+    string key = 1;
+}
+
+message FileData { 
+    bytes data = 1;
+    string content_type = 2;
+}

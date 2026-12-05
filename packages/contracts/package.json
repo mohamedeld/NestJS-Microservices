@@ -1,0 +1,95 @@
+{
+  "name": "@grovia/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The gRPC contracts between the Grovia services: the .proto files and the TypeScript generated from them",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./common": {
+      "types": "./dist/gen/common.d.ts",
+      "default": "./dist/gen/common.js"
+    },
+    "./identity": {
+      "types": "./dist/gen/identity.d.ts",
+      "default": "./dist/gen/identity.js"
+    },
+    "./catalog": {
+      "types": "./dist/gen/catalog.d.ts",
+      "default": "./dist/gen/catalog.js"
+    },
+    "./selling": {
+      "types": "./dist/selling.d.ts",
+      "default": "./dist/selling.js"
+    },
+    "./orders": {
+      "types": "./dist/gen/orders.d.ts",
+      "default": "./dist/gen/orders.js"
+    },
+    "./events": {
+      "types": "./dist/events.d.ts",
+      "default": "./dist/events.js"
+    },
+    "./billing": {
+      "types": "./dist/gen/billing.d.ts",
+      "default": "./dist/gen/billing.js"
+    },
+    "./plans": {
+      "types": "./dist/plans.d.ts",
+      "default": "./dist/plans.js"
+    },
+    "./actors": {
+      "types": "./dist/actors.d.ts",
+      "default": "./dist/actors.js"
+    },
+    "./address": {
+      "types": "./dist/address.d.ts",
+      "default": "./dist/address.js"
+    },
+    "./media-keys": {
+      "types": "./dist/media-keys.d.ts",
+      "default": "./dist/media-keys.js"
+    },
+    "./content": {
+      "types": "./dist/gen/content.d.ts",
+      "default": "./dist/gen/content.js"
+    },
+    "./content-rules": {
+      "types": "./dist/content-rules.d.ts",
+      "default": "./dist/content-rules.js"
+    },
+    "./email-touchpoints": {
+      "types": "./dist/email-touchpoints.d.ts",
+      "default": "./dist/email-touchpoints.js"
+    }
+  },
+  "files": [
+    "dist",
+    "proto"
+  ],
+  "scripts": {
+    "generate": "buf generate",
+    "build": "buf generate && tsc -p tsconfig.json",
+    "type-check": "buf generate && tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@nestjs/microservices": "^12.5.1",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "^1.61.0",
+    "@grpc/grpc-js": "^1.14.7",
+    "@nestjs/common": "^12.5.1",
+    "@nestjs/core": "^12.5.1",
+    "@nestjs/microservices": "^12.5.1",
+    "@types/node": "^24.10.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "ts-proto": "^2.22.0",
+    "typescript": "^6.0.3"
+  }
+}

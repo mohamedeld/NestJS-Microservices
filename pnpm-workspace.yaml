@@ -2,3 +2,33 @@ packages:
   - "apps/*"
   - "packages/*"
   - "services/*"
+
+# pnpm 11 runs a dependency's install script only when it is allowed here.
+allowBuilds:
+  # native binaries the tools download or build: esbuild (bundling), sharp
+  #   (Next's images), SWC (the tests' transform)
+  esbuild: true
+  sharp: true
+  "@swc/core": true
+  unrs-resolver: true
+  "@parcel/watcher": true
+  # Prisma's engines (migrations) and the Buf CLI (the contracts' code generator)
+  "@prisma/engines": true
+  prisma: true
+  "@bufbuild/buf": true
+  protobufjs: true
+  # optional extras the platform doesn't need
+  msgpackr-extract: false
+  "@scarf/scarf": false
+  "@tailwindcss/oxide": false
+
+# pnpm waits a day before installing a brand-new release; these exact versions
+#   are pinned on purpose.
+minimumReleaseAgeExclude:
+  - expo@58.0.25
+  - "@nestjs/common@12.5.1"
+  - "@nestjs/core@12.5.1"
+  - "@nestjs/microservices@12.5.1"
+  - "@nestjs/testing@12.5.1"
+  - "@nestjs/platform-express@12.5.1"
+  - "@nestjs/throttler@6.8.0"
